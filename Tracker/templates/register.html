@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPulse - Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1c1c1c;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+        .container {
+            display: flex;
+            background-color: #555555;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 1200px;
+            height: 700px;
+            max-width: 100%;
+            transition: all 3s ease-in-out;
+        }
+        .left-panel {
+            background: linear-gradient(to bottom right, #283E51, #4B79A1);
+            padding: 20px;
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(40, 62, 81, 0.7); 
+        }
+        .left-panel h1 {
+            font-size: 4.5em;
+            margin: 0 0 5px;
+        }
+        .left-panel .p1 {
+            font-size: 1.2em;
+            margin: 0 0 5px;
+        }
+        .left-panel .p2 {
+            font-size: 1.2em;
+            margin: 50px 0 30px;
+            text-align: center;
+        }
+        .right-panel {
+            padding: 20px;
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #555555;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(40, 62, 81, 0.7); 
+        }
+        .right-panel h2 {
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .form-group {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-group input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .form-group button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(to bottom right, #283E51, #4B79A1);
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .form-group button:hover {
+            background-color: #3b40a1;
+        }
+        .form-links {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .form-links a {
+            color: #429bf5;
+            text-decoration: none;
+        }
+        .form-links a:hover {
+            text-decoration: underline;
+        }
+        .container.swapped .left-panel {
+            order: 1;
+        }
+        .container.swapped .right-panel {
+            order: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h1>NutriPulse</h1>
+            <p class='p1'>Pulse into a Healthier You</p>
+            <p class='p2'>NutriPulse is your ultimate companion for a healthier lifestyle. With personalized nutrition insights,.
+                 Discover the power of mindful eating and make every bite count with ease</p>
+        </div>
+        <div class="right-panel">
+            <h2>Register</h2>
+            <form method="post" enctype="multipart/form-data" action="{% url 'register' %}">
+                {% csrf_token %}
+                {% if messages %}
+                    <div class="alert alert-primary" role="alert">
+                        {% for message in messages %}
+                        {{ message }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input type="text" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" name="last_name" required>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="terms" name="terms">
+                    <label for="terms">I agree to the terms and conditions</label>
+                </div>
+                <div class="form-group">
+                    <button type="submit">REGISTER</button>
+                </div>
+                <div class="form-links">
+                    <a href="/login">Already have an account? Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            var container = document.querySelector('.container');
+            var swapped = localStorage.getItem('swapped') === 'true';
+            if (swapped) {
+                container.classList.remove('swapped');
+            } else {
+                container.classList.add('swapped');
+            }
+            localStorage.setItem('swapped', !swapped);
+        }
+    </script>
+</body>
+</html>

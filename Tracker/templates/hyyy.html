@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriPulse - Futuristic Home</title>
+<style>
+    /* Base reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #1c1c1c;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    /* Animated gradient background for hero */
+    header {
+        background: linear-gradient(270deg, #283E51, #4B79A1, #429bf5, #3b40a1);
+        background-size: 800% 800%;
+        animation: gradientShift 15s ease infinite;
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    @keyframes gradientShift {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+    nav a {
+        color: #fff;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+    nav a:hover {
+        color: #429bf5;
+    }
+
+    /* Hero Section */
+    .hero {
+        position: relative;
+        min-height: 90vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px;
+        overflow: hidden;
+    }
+
+    /* Moving background glow */
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at center, rgba(66,155,245,0.2), transparent 60%);
+        animation: rotateGlow 20s linear infinite;
+        z-index: 0;
+    }
+    @keyframes rotateGlow {
+        from {transform: rotate(0deg);}
+        to {transform: rotate(360deg);}
+    }
+
+    .hero-content {
+        z-index: 1;
+        text-align: center;
+        max-width: 800px;
+        animation: fadeInUp 1.2s ease;
+    }
+    @keyframes fadeInUp {
+        from {opacity: 0; transform: translateY(30px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    .hero-content h2 {
+        font-size: 3em;
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #429bf5, #3b40a1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .hero-content p {
+        font-size: 1.2em;
+        margin-bottom: 30px;
+        opacity: 0.85;
+    }
+    .hero-content button {
+        padding: 14px 35px;
+        font-size: 1em;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(to right, #429bf5, #3b40a1);
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 0 15px rgba(66,155,245,0.6);
+        transition: all 0.3s ease;
+    }
+    .hero-content button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(66,155,245,0.9);
+    }
+
+    /* Features Section - Glassmorphism */
+    .features {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        padding: 80px 50px;
+        background: #1c1c1c;
+    }
+    .feature {
+        width: 300px;
+        padding: 30px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        background: rgba(85,85,85,0.3);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        text-align: center;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .feature:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 12px 30px rgba(66,155,245,0.3);
+    }
+    .feature h3 {
+        color: #429bf5;
+        margin-bottom: 15px;
+    }
+    .feature p {
+        font-size: 1em;
+        opacity: 0.85;
+    }
+
+    /* Footer */
+    footer {
+        background: #283E51;
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9em;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>NutriPulse</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Plans</a>
+        <a href="#">About</a>
+        <a href="#">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Pulse into a Healthier You</h2>
+        <p>Personalized nutrition insights and mindful eating — NutriPulse is your futuristic wellness companion.</p>
+        <button>Get Started</button>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>Personalized Plans</h3>
+        <p>Custom diets that adapt to your lifestyle with AI-powered recommendations.</p>
+    </div>
+    <div class="feature">
+        <h3>Mindful Eating</h3>
+        <p>Interactive meal tracking that keeps you aware of every bite.</p>
+    </div>
+    <div class="feature">
+        <h3>Progress Tracking</h3>
+        <p>Visual reports and gamified milestones to keep you motivated.</p>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 NutriPulse. All Rights Reserved.
+</footer>
+
+</body>
+</html>
